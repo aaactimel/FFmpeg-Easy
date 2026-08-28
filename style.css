@@ -1,0 +1,421 @@
+/* ========================================================================== */
+/* Theme variables                                                            */
+/* ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg: #0d0e0e;
+  --panel: #121313;
+  --panel2: #151616;
+  --line: #292b2b;
+  --text: #d8d8d2;
+  --muted: #858681;
+  --accent: #ffb000;
+  --accent2: #d89200;
+  --input: #161717;
+  --danger: #d56a55;
+}
+
+/* Light theme swaps only the existing palette variables. */
+body.light {
+  --bg: #eeeeeb;
+  --panel: #e5e5e1;
+  --panel2: #dddeda;
+  --line: #b9bab5;
+  --text: #20211f;
+  --muted: #666862;
+  --input: #f4f4f1;
+}
+
+/* ========================================================================== */
+/* Base                                                                       */
+/* ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+}
+
+body.light h1 {
+  color: #222;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button {
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #555854;
+  color: #fff;
+}
+
+body.light button:hover {
+  color: #111;
+}
+
+button.primary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ========================================================================== */
+/* Header                                                                     */
+/* ========================================================================== */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  height: 62px;
+  padding: 0 5%;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: #eee;
+  font-size: 14px;
+}
+
+.brand span,
+.prompt {
+  color: var(--accent);
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+  margin-left: auto;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 17px;
+}
+
+/* ========================================================================== */
+/* Main layout                                                                */
+/* ========================================================================== */
+
+main {
+  max-width: 1105px;
+  margin: 0 auto;
+  padding: 34px 0 80px;
+}
+
+.hero {
+  margin-bottom: 28px;
+}
+
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+h1 {
+  margin: 0;
+  color: #eee;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.panel,
+.tab-content,
+.command-panel,
+.about {
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.preset-panel {
+  margin-bottom: 22px;
+}
+
+/* ========================================================================== */
+/* Form controls                                                              */
+/* ========================================================================== */
+
+.label,
+.field label,
+.section-title {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+select,
+input {
+  width: 100%;
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  outline: 0;
+  background: var(--input);
+  color: var(--text);
+}
+
+select:focus,
+input:focus {
+  border-color: var(--accent);
+}
+
+.preset-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.field label {
+  margin-bottom: 6px;
+}
+
+.section-title {
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+/* ========================================================================== */
+/* Tabs                                                                       */
+/* ========================================================================== */
+
+.tabs {
+  display: flex;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  padding: 12px 18px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.tab.active {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.tab-content {
+  display: none;
+  border-top: 0;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ========================================================================== */
+/* Filters                                                                    */
+/* ========================================================================== */
+
+.filter-buttons,
+.diag-grid,
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-buttons {
+  margin-bottom: 10px;
+}
+
+.filters-empty {
+  min-height: 46px;
+  padding: 13px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 11px;
+  border: 1px solid var(--line);
+  background: var(--input);
+}
+
+.filter-row .mini {
+  height: 34px;
+}
+
+.remove-filter {
+  color: var(--danger);
+}
+
+/* ========================================================================== */
+/* Commands                                                                   */
+/* ========================================================================== */
+
+.command-panel {
+  margin-top: 22px;
+}
+
+.command-wrap {
+  overflow: auto;
+  margin-bottom: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: #111212;
+}
+
+code {
+  color: var(--accent);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.note {
+  padding: 10px 13px;
+  border-left: 2px solid var(--accent);
+  background: var(--input);
+  color: var(--muted);
+}
+
+/* ========================================================================== */
+/* Diagnostics and extras                                                    */
+/* ========================================================================== */
+
+.diag-grid button {
+  flex: 1 1 210px;
+  text-align: left;
+}
+
+/* ========================================================================== */
+/* Footer / notes                                                             */
+/* ========================================================================== */
+
+.about {
+  margin-top: 22px;
+  color: var(--muted);
+}
+
+.muted {
+  color: #60625e;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 26px 5%;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.checkline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.checkline input {
+  width: auto;
+  height: auto;
+}
+
+/* ========================================================================== */
+/* Responsive layout                                                          */
+/* ========================================================================== */
+
+@media (max-width: 800px) {
+  main {
+    padding: 24px 14px 60px;
+  }
+
+  .two,
+  .four {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .topbar {
+    padding: 0 14px;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .filter-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .two,
+  .four {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 15px;
+    padding: 22px 14px;
+  }
+}

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ffmpeg:// generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- =================================================================== -->
+  <!-- Header                                                              -->
+  <!-- =================================================================== -->
+  <header class="topbar">
+    <div class="brand">ffmpeg<span>://</span> home</div>
+
+    <nav>
+      <a href="#generator">GENERATOR</a>
+      <a href="#diagnostics">DIAGNOSTICS</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+
+    <button id="themeBtn" class="icon-btn" title="Переключить тему">◐</button>
+  </header>
+
+  <main>
+    <!-- =============================================================== -->
+    <!-- Intro                                                           -->
+    <!-- =============================================================== -->
+    <section id="generator" class="hero">
+      <div class="title-line">
+        <span class="prompt">$</span>
+        <h1>ffmpeg generator</h1>
+      </div>
+
+      <p class="subtitle">
+        Configure video and audio options. The command updates in real time — copy and run locally.
+      </p>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- Quick presets                                                    -->
+    <!-- =============================================================== -->
+    <section class="panel preset-panel">
+      <label class="label" for="preset">QUICK PRESET</label>
+
+      <select id="preset">
+        <option value="">— select a preset —</option>
+        <option value="gif">Конвертация в GIF</option>
+        <option value="compress">Сжатие</option>
+        <option value="vertical">Обрезка до 9:16</option>
+        <option value="audio">Удалить видеоряд → аудио</option>
+        <option value="trim">Обрезка видео</option>
+        <option value="joke">Шуточный режим</option>
+      </select>
+
+      <!-- Preset-specific controls are inserted here by JavaScript. -->
+      <div id="presetOptions" class="preset-options"></div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- Main tabs                                                        -->
+    <!-- =============================================================== -->
+    <div class="tabs">
+      <button class="tab active" data-tab="basic">BASIC</button>
+      <button class="tab" data-tab="video">VIDEO</button>
+      <button class="tab" data-tab="audioTab">AUDIO</button>
+      <button class="tab" data-tab="tools">TOOLS</button>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- BASIC tab                                                        -->
+    <!-- =============================================================== -->
+    <section id="tab-basic" class="tab-content active">
+      <div class="grid two">
+        <div class="field">
+          <label>INPUT FILE</label>
+          <input id="inputFile" value="input.mp4">
+        </div>
+
+        <div class="field">
+          <label>OUTPUT FILE</label>
+          <input id="outputFile" value="output.mp4">
+        </div>
+      </div>
+
+      <div class="section-title">// BASIC VIDEO</div>
+
+      <div class="grid four">
+        <div class="field">
+          <label>RESOLUTION</label>
+          <select id="resolution">
+            <option value="">Original</option>
+            <option>3840x2160</option>
+            <option>2560x1440</option>
+            <option>1920x1080</option>
+            <option>1280x720</option>
+            <option>854x480</option>
+            <option>640x360</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>ROTATION</label>
+          <select id="rotation">
+            <option value="0">0°</option>
+            <option value="90">90°</option>
+            <option value="180">180°</option>
+            <option value="270">270°</option>
+            <option value="360">360°</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>PIXEL FORMAT</label>
+          <select id="pixFmt">
+            <option value="">Auto</option>
+            <option>yuv420p</option>
+            <option>yuv422p</option>
+            <option>yuv444p</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>OVERWRITE</label>
+          <select id="overwrite">
+            <option value="-y">yes</option>
+            <option value="">no</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title">// FILTERS</div>
+
+      <div class="filter-buttons">
+        <button data-add-filter="unsharp">+ sharpen</button>
+        <button data-add-filter="gray">+ B&amp;W</button>
+        <button data-add-filter="text">+ text</button>
+        <button data-add-filter="speed">+ speed</button>
+        <button data-add-filter="fps">+ fps</button>
+        <button data-add-filter="flip">+ flip</button>
+      </div>
+
+      <!-- Dynamic filter rows are inserted here by JavaScript. -->
+      <div id="filters" class="filters-empty">// no filters added</div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- VIDEO tab                                                        -->
+    <!-- =============================================================== -->
+    <section id="tab-video" class="tab-content">
+      <div class="section-title">// ADVANCED VIDEO</div>
+
+      <div class="grid four">
+        <div class="field">
+          <label>VIDEO CODEC</label>
+          <select id="vcodec">
+            <option>libx264</option>
+            <option>libx265</option>
+            <option>libvpx-vp9</option>
+            <option>libaom-av1</option>
+            <option>copy</option>
+            <option>h264_nvenc</option>
+            <option>hevc_nvenc</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>ENCODING PRESET</label>
+          <select id="encPreset">
+            <option>medium</option>
+            <option>ultrafast</option>
+            <option>superfast</option>
+            <option>veryfast</option>
+            <option>faster</option>
+            <option>fast</option>
+            <option>slow</option>
+            <option>slower</option>
+            <option>veryslow</option>
+            <option>placebo</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>CRF</label>
+          <input id="crf" type="number" min="0" max="63" value="23">
+        </div>
+
+        <div class="field">
+          <label>BITRATE</label>
+          <input id="vbitrate" placeholder="e.g. 8M">
+        </div>
+      </div>
+
+      <div class="grid four">
+        <div class="field">
+          <label>WIDTH</label>
+          <input id="width" type="number" placeholder="auto">
+        </div>
+
+        <div class="field">
+          <label>HEIGHT</label>
+          <input id="height" type="number" placeholder="auto">
+        </div>
+
+        <div class="field">
+          <label>FPS</label>
+          <input id="fps" type="number" min="1" placeholder="original">
+        </div>
+
+        <div class="field">
+          <label>VIDEO STREAM</label>
+          <select id="videoStream">
+            <option value="">keep</option>
+            <option value="-vn">remove video</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="note">
+        CRF is ignored for <b>copy</b> and when a bitrate is supplied. Width/height use
+        <b>-2</b> automatically for aspect-ratio-safe scaling when only one dimension is set.
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- AUDIO tab                                                        -->
+    <!-- =============================================================== -->
+    <section id="tab-audioTab" class="tab-content">
+      <div class="section-title">// ADVANCED AUDIO</div>
+
+      <div class="grid four">
+        <div class="field">
+          <label>AUDIO CODEC</label>
+          <select id="acodec">
+            <option>aac</option>
+            <option>libopus</option>
+            <option>libmp3lame</option>
+            <option>flac</option>
+            <option>pcm_s16le</option>
+            <option>copy</option>
+          </select>
+        </div>
+        
+
+        <div class="field">
+          <label>BITRATE</label>
+          <select id="abitrate">
+            <option value="8k">8k [WORST]</option>
+            <option value="16k">16k [BAD]</option>
+            <option value="32k">32k [MEDIUM]</option>
+            <option value="64k">64k [GOOD]</option>
+            <option value="96k">96k [BETTER]</option>
+            <option value="128k">128k [VERY GOOD]</option>
+            <option value="192k" selected>192k [DEFAULT]</option>
+            <option value="256k">256k [EXCELLENT]</option>
+            <option value="320k">320k [BEST]</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>AUDIO STREAM</label>
+          <select id="audioStream">
+            <option value="">keep</option>
+            <option value="-an">remove audio</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>AUDIO CHANNELS</label>
+          <select id="channels">
+            <option value="">original</option>
+            <option value="1">mono</option>
+            <option value="2">stereo</option>
+            <option value="6">5.1</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title">// AUDIO CUT</div>
+
+      <div class="grid four">
+        <div class="field">
+          <label>START</label>
+          <input id="astart" placeholder="00:00:00">
+        </div>
+
+        <div class="field">
+          <label>DURATION</label>
+          <input id="adur" placeholder="00:00:10">
+        </div>
+
+        <div class="field">
+          <label>SEEK MODE</label>
+          <select id="aseek">
+            <option value="fast">fast</option>
+            <option value="accurate">accurate</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- TOOLS tab                                                        -->
+    <!-- =============================================================== -->
+    <section id="tab-tools" class="tab-content">
+      <div class="section-title">// DIAGNOSTICS</div>
+
+      <div class="diag-grid">
+        <button data-diag="version">Версия ffmpeg</button>
+        <button data-diag="codecs">Список кодеков</button>
+        <button data-diag="encoders">Список энкодеров</button>
+        <button data-diag="formats">Поддерживаемые форматы</button>
+        <button data-diag="filters">Список фильтров</button>
+        <button data-diag="hw">Аппаратное ускорение</button>
+        <button data-diag="probe">Информация о файле (ffprobe)</button>
+        <button data-diag="help">Общая справка</button>
+      </div>
+
+      <div class="section-title">// DIAGNOSTIC COMMAND</div>
+      <div class="command-wrap">
+        <code id="diagCommand">ffmpeg -version</code>
+      </div>
+
+      <div class="actions">
+        <button id="copyDiag" class="primary">Copy</button>
+      </div>
+
+      <div class="section-title">// USEFUL EXTRAS</div>
+
+      <div class="extras">
+        <button data-extra="metadata">Удалить метаданные</button>
+        <button data-extra="faststart">Web faststart</button>
+        <button data-extra="loop">GIF loop</button>
+        <button data-extra="mute">Отключить звук</button>
+        <button data-extra="extractFrame">Извлечь кадр</button>
+        <button data-extra="contact">Создать contact sheet</button>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- Shared generated command                                          -->
+    <!-- =============================================================== -->
+    <section class="command-panel">
+      <div class="section-title">// COMMAND</div>
+
+      <div class="command-wrap">
+        <code id="command">$ ffmpeg -i input.mp4 -c:v libx264 -preset medium -crf 23 -c:a aac -b:a 192k output.mp4</code>
+      </div>
+
+      <div class="actions">
+        <button id="copyBtn" class="primary">Copy</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- Notes                                                             -->
+    <!-- =============================================================== -->
+    <section id="about" class="about">
+      <div class="section-title">// NOTES</div>
+      <p>
+        Команды генерируются в браузере и никуда не отправляются. Поля принимают обычные
+        аргументы ffmpeg; перед запуском на важных файлах проверь команду вручную.
+      </p>
+      <p class="muted">ffmpeg://easy · local command builder</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 ffmpeg://easy</span>
+    <span><a href="https://example.com">  wiki</a></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
