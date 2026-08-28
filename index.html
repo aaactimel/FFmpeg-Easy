@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ffmpeg:// generator</title>
+  <title>ffmpeg://easy</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,7 +12,7 @@
   <!-- Header                                                              -->
   <!-- =================================================================== -->
   <header class="topbar">
-    <div class="brand">ffmpeg<span>://</span> home</div>
+    <div class="brand">ffmpeg<span>://</span>easy</div>
 
     <nav>
       <a href="#generator">GENERATOR</a>
@@ -46,12 +46,12 @@
 
       <select id="preset">
         <option value="">— select a preset —</option>
-        <option value="gif">Конвертация в GIF</option>
-        <option value="compress">Сжатие</option>
-        <option value="vertical">Обрезка до 9:16</option>
-        <option value="audio">Удалить видеоряд → аудио</option>
-        <option value="trim">Обрезка видео</option>
-        <option value="joke">Шуточный режим</option>
+        <option value="gif">Convert to GIF</option>
+        <option value="compress">Compress</option>
+        <option value="vertical">Crop to 9:16</option>
+        <option value="audio">Remove Video Stream → Audio</option>
+        <option value="trim">Trim Video</option>
+        <option value="joke">Joke Mode [WIP]</option>
       </select>
 
       <!-- Preset-specific controls are inserted here by JavaScript. -->
@@ -307,14 +307,14 @@
       <div class="section-title">// DIAGNOSTICS</div>
 
       <div class="diag-grid">
-        <button data-diag="version">Версия ffmpeg</button>
-        <button data-diag="codecs">Список кодеков</button>
-        <button data-diag="encoders">Список энкодеров</button>
-        <button data-diag="formats">Поддерживаемые форматы</button>
-        <button data-diag="filters">Список фильтров</button>
-        <button data-diag="hw">Аппаратное ускорение</button>
-        <button data-diag="probe">Информация о файле (ffprobe)</button>
-        <button data-diag="help">Общая справка</button>
+        <button data-diag="version">FFmpeg Version</button>
+        <button data-diag="codecs">List of codecs</button>
+        <button data-diag="encoders">List of encoders</button>
+        <button data-diag="formats">Supported formats</button>
+        <button data-diag="filters">List of filters</button>
+        <button data-diag="hw">Hardware acceleration</button>
+        <button data-diag="probe">File information (ffprobe)</button>
+        <button data-diag="help">General help</button>
       </div>
 
       <div class="section-title">// DIAGNOSTIC COMMAND</div>
@@ -329,12 +329,12 @@
       <div class="section-title">// USEFUL EXTRAS</div>
 
       <div class="extras">
-        <button data-extra="metadata">Удалить метаданные</button>
+        <button data-extra="metadata">Delete metadata</button>
         <button data-extra="faststart">Web faststart</button>
         <button data-extra="loop">GIF loop</button>
-        <button data-extra="mute">Отключить звук</button>
-        <button data-extra="extractFrame">Извлечь кадр</button>
-        <button data-extra="contact">Создать contact sheet</button>
+        <button data-extra="mute">Mute audio</button>
+        <button data-extra="extractFrame">Extract frame</button>
+        <button data-extra="contact">Create contact sheet</button>
       </div>
     </section>
 
@@ -369,7 +369,7 @@
 
   <footer>
     <span>© 2026 ffmpeg://easy</span>
-    <span><a href="https://example.com">  wiki</a></span>
+    <span>based on <a href="https://www.ffmpeg.media/">ffmpeg://home</a></span>
   </footer>
 
   <script src="script.js"></script>

@@ -1,16 +1,13 @@
 /*
- * ffmpeg:// generator
- * -------------------
+ * ffmpeg://easy
  * All command generation happens locally in the browser.
- * The main UI is driven by the DOM, while `state` keeps dynamic
- * filter, preset, extra-option and diagnostic data.
  */
 
 // Small DOM helpers used throughout the generator.
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
-// Dynamic application state.
+// Dynamic application state
 const state = {
   filters: [],
   preset: "",
@@ -19,7 +16,7 @@ const state = {
   diagnostics: "ffmpeg -version",
 };
 
-// Default values for the main form.
+// Default values
 const defaults = {
   inputFile: "input.mp4",
   outputFile: "output.mp4",
@@ -44,12 +41,12 @@ const defaults = {
   aseek: "fast",
 };
 
-// Return a trimmed form value by element id.
+// Return a trimmed form value by element id
 function val(id) {
   return ($("#" + id)?.value ?? "").trim();
 }
 
-// Quote shell-sensitive file/argument values for the generated command.
+// Quote shell-sensitive file/argument values for the generated command
 function escShell(value) {
   if (!value) return "";
 
@@ -244,14 +241,14 @@ function renderFilters() {
 
     box.appendChild(row);
 
-    // Restore selected values for dynamically-created text filter controls.
+    // Restore selected values for dynamically-created text filter controls
     if (filter.type === "text") {
       row.querySelector('[data-k="font"]').value = filter.font || "DejaVu Sans";
       row.querySelector('[data-k="pos"]').value = filter.pos || "br";
     }
   });
 
-  // Inputs inside dynamically-created filters update state immediately.
+  // Inputs inside dynamically-created filters update state immediately
   $$("#filters [data-i]").forEach((element) => {
     element.addEventListener("input", (event) => {
       const index = +event.target.dataset.i;
@@ -262,7 +259,7 @@ function renderFilters() {
     });
   });
 
-  // Remove buttons delete their corresponding filter and rebuild the list.
+  // Remove buttons delete their corresponding filter and rebuild the list
   $$("#filters [data-remove]").forEach((button) => {
     button.onclick = () => {
       state.filters.splice(+button.dataset.remove, 1);
@@ -272,7 +269,7 @@ function renderFilters() {
   });
 }
 
-// Create a new filter with its default settings.
+// Create a new filter with its default settings
 function addFilter(type) {
   const filter = { type };
 
@@ -300,7 +297,7 @@ function addFilter(type) {
 /* Main command generator                                                     */
 /* -------------------------------------------------------------------------- */
 
-// Build the command from the current Basic / Video / Audio controls.
+// Build the command from the current Basic / Video / Audio controls
 function update() {
   const input = escShell(val("inputFile") || "input.mp4");
   const output = escShell(val("outputFile") || "output.mp4");
@@ -331,7 +328,7 @@ function update() {
   if (rotation === 90) videoFilters.push("transpose=1");
   if (rotation === 180) videoFilters.push("hflip,vflip");
   if (rotation === 270) videoFilters.push("transpose=2");
-  if (rotation === 360) {} // Intentionally remains a no-op.
+  if (rotation === 360) {} // Intentionally remains a no-op
 
   videoFilters.push(...buildVideoFilters());
 
@@ -348,7 +345,7 @@ function update() {
     if (val("pixFmt")) args.push("-pix_fmt", val("pixFmt"));
     if (val("vcodec")) args.push("-c:v", val("vcodec"));
 
-    // CRF and preset only apply to encoded video, not stream copy.
+    // CRF and preset only apply to encoded video, not stream copy
     if (val("vcodec") !== "copy") {
       if (val("vbitrate")) {
         args.push("-b:v", val("vbitrate"));
@@ -376,7 +373,7 @@ function update() {
   if (state.extras.has("faststart")) args.push("-movflags", "+faststart");
 
   if (val("audioStream") !== "-an" && val("adur")) {
-    // -t already applies to the output; kept intentionally as a no-op.
+    // -t already applies to the output; kept intentionally as a no-op
   }
 
   args.push(output);
@@ -387,7 +384,7 @@ function update() {
 /* Presets                                                                    */
 /* -------------------------------------------------------------------------- */
 
-// Build the controls associated with the selected quick preset.
+// Build the controls associated with the selected quick preset
 function applyPreset(name) {
   state.preset = name;
   state.presetData = {};
@@ -596,7 +593,7 @@ function applyPreset(name) {
   updatePresetCommand();
 }
 
-// Generate the command for the currently selected preset.
+// Generate the command for the currently selected preset
 function updatePresetCommand() {
   if (!state.preset) {
     update();
@@ -783,7 +780,7 @@ function updatePresetCommand() {
 /* Reset and tabs                                                             */
 /* -------------------------------------------------------------------------- */
 
-// Restore the complete application to its initial state.
+// Restore the complete application to its initial state
 function setDefaults() {
   for (const [key, value] of Object.entries(defaults)) {
     setVal(key, value);
@@ -800,7 +797,7 @@ function setDefaults() {
   update();
 }
 
-// Switch between the four main tabs.
+// Switch between the four main tabs
 $$(".tab").forEach((tab) => {
   tab.onclick = () => {
     $$(".tab").forEach((item) => item.classList.remove("active"));
@@ -811,15 +808,15 @@ $$(".tab").forEach((tab) => {
   };
 });
 
-// Quick preset selection.
+// Quick preset selection
 $("#preset").onchange = (event) => applyPreset(event.target.value);
 
-// Static buttons that add dynamic filters.
+// Static buttons that add dynamic filters
 $$("[data-add-filter]").forEach((button) => {
   button.onclick = () => addFilter(button.dataset.addFilter);
 });
 
-// Rebuild the command when any standard input/select changes.
+// Rebuild the command when any standard input/select changes
 $$("input,select").forEach((element) => {
   if (element.id !== "preset") {
     element.addEventListener("input", () => {
@@ -834,7 +831,7 @@ $$("input,select").forEach((element) => {
   });
 });
 
-// Copy the generated main command to the clipboard.
+// Copy the generated main command to the clipboard
 $("#copyBtn").onclick = async () => {
   await navigator.clipboard.writeText(
     $("#command").textContent.replace(/^\$ /, ""),
@@ -850,7 +847,7 @@ $("#resetBtn").onclick = setDefaults;
 /* Diagnostics                                                                */
 /* -------------------------------------------------------------------------- */
 
-// Built-in diagnostic commands.
+// Built-in diagnostic commands
 const diag = {
   version: "ffmpeg -version",
   codecs: "ffmpeg -codecs",
@@ -862,7 +859,7 @@ const diag = {
   help: "ffmpeg -h full",
 };
 
-// Select a diagnostic command and display it in the Tools tab.
+// Select a diagnostic command and display it in the Tools tab
 $$("[data-diag]").forEach((button) => {
   button.onclick = () => {
     $("#diagCommand").textContent = diag[button.dataset.diag];
@@ -870,7 +867,7 @@ $$("[data-diag]").forEach((button) => {
   };
 });
 
-// Copy the selected diagnostic command.
+// Copy the selected diagnostic command
 $("#copyDiag").onclick = async () => {
   await navigator.clipboard.writeText($("#diagCommand").textContent);
 
@@ -882,7 +879,7 @@ $("#copyDiag").onclick = async () => {
 /* Extra commands                                                             */
 /* -------------------------------------------------------------------------- */
 
-// Toggle extra flags or replace the diagnostics box with a utility command.
+// Toggle extra flags or replace the diagnostics box with a utility command
 $$("[data-extra]").forEach((button) => {
   button.onclick = () => {
     const extra = button.dataset.extra;
@@ -909,8 +906,8 @@ $$("[data-extra]").forEach((button) => {
   };
 });
 
-// Theme toggle.
+// Theme toggle
 $("#themeBtn").onclick = () => document.body.classList.toggle("light");
 
-// Initialize the generator once the script is loaded.
+// Initialize the generator once the script is loaded
 setDefaults();
