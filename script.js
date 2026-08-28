@@ -433,11 +433,11 @@ function applyPreset(name) {
         <div class="field">
           <label>COMPRESSION</label>
           <select id="pLevel">
-            <option value="lossless">Без потерь</option>
-            <option value="light">Лёгкое</option>
-            <option value="balanced" selected>Сбалансированное</option>
-            <option value="strong">Сильное</option>
-            <option value="max">Максимальное</option>
+            <option value="lossless">Lossless</option>
+            <option value="light">Light</option>
+            <option value="balanced" selected>Balanced</option>
+            <option value="strong">Strong</option>
+            <option value="max">Maximum</option>
           </select>
         </div>
         <div class="field">
@@ -556,27 +556,27 @@ function applyPreset(name) {
     wrap.innerHTML = `
       <div class="grid four">
         <div class="field">
-          <label>SHAKALIZATION</label>
+          <label>FUN</label>
           <select id="pShakal">
-            <option value="max" selected>MAXIMUM 🐺</option>
-            <option value="high">Высокая</option>
-            <option value="medium">Умеренная</option>
+            <option value="max" selected>max</option>
+            <option value="high">high</option>
+            <option value="medium">medium</option>
           </select>
         </div>
         <div class="field">
           <label>COLOR</label>
           <select id="pColor">
-            <option value="melting" selected>Поплывший цветокор</option>
-            <option value="acid">Кислотный</option>
-            <option value="gray">Унылый</option>
+            <option value="melting" selected>Glitched colors</option>
+            <option value="acid">Acid</option>
+            <option value="gray">Gray</option>
           </select>
         </div>
         <div class="field">
           <label>AUDIO</label>
           <select id="pJAudio">
-            <option value="awful" selected>Ужасный</option>
-            <option value="low">Сильно сжатый</option>
-            <option value="normal">Обычный</option>
+            <option value="awful" selected>awful</option>
+            <option value="low">low</option>
+            <option value="normal">normal (kinda)</option>
           </select>
         </div>
       </div>`;
@@ -723,10 +723,10 @@ function updatePresetCommand() {
     const shakalization = state.presetData.shakal || "max";
     const scale =
       shakalization === "max"
-        ? "160:-2"
+        ? "128:-2"
         : shakalization === "high"
-          ? "320:-2"
-          : "480:-2";
+          ? "480:-2"
+          : "768:-2";
 
     let videoFilter = `scale=${scale},fps=12`;
 
@@ -739,7 +739,7 @@ function updatePresetCommand() {
     }
 
     if (state.presetData.color === "gray") {
-      videoFilter += ",hue=s=0";
+      videoFilter += ",hue=s=0.1";
     }
 
     command.push(
@@ -748,7 +748,7 @@ function updatePresetCommand() {
       "-c:v",
       "libx264",
       "-crf",
-      shakalization === "max" ? "45" : "38",
+      shakalization === "max" ? "40" : "25",
       "-preset",
       "ultrafast",
     );
@@ -760,14 +760,12 @@ function updatePresetCommand() {
         "-c:a",
         "libmp3lame",
         "-b:a",
-        "24k",
-        "-ar",
-        "8000",
+        "3k",
       );
     } else if (audioQuality === "low") {
-      command.push("-c:a", "aac", "-b:a", "48k");
+      command.push("-c:a", "aac", "-b:a", "8k");
     } else {
-      command.push("-c:a", "aac", "-b:a", "128k");
+      command.push("-c:a", "aac", "-b:a", "24k");
     }
 
     command.push(output);
