@@ -1,7 +1,6 @@
 /* ========================================================================== */
-/* Theme variables                                                            */
+/* Theme variables & Setup                                                    */
 /* ========================================================================== */
-
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap");
 
 :root {
@@ -28,34 +27,22 @@ body.light {
   --input: #f4f4f1;
 }
 
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
 /* ========================================================================== */
-/* Base                                                                       */
+/* Base Typography & Elements                                                 */
 /* ========================================================================== */
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font: 14px/1.5 "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+
+  &.light h1 { color: #222; }
 }
 
-body.light h1 {
-  color: #222;
-}
-
-button,
-select,
-input {
-  font: inherit;
-}
+button, select, input { font: inherit; }
 
 button {
   padding: 9px 13px;
@@ -63,25 +50,41 @@ button {
   background: var(--panel2);
   color: var(--text);
   cursor: pointer;
+
+  &:hover {
+    border-color: #555854;
+    color: #fff;
+  }
+
+  &.primary {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 }
 
-button:hover {
-  border-color: #555854;
-  color: #fff;
+body.light button:hover { color: #111; }
+
+h1 {
+  margin: 0;
+  color: #eee;
+  font-size: 25px;
+  font-weight: 500;
 }
 
-body.light button:hover {
-  color: #111;
-}
-
-button.primary {
-  border-color: var(--accent);
+code {
   color: var(--accent);
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 /* ========================================================================== */
-/* Header                                                                     */
+/* Layout & Header                                                            */
 /* ========================================================================== */
+main {
+  max-width: 1105px;
+  margin: 0 auto;
+  padding: 34px 0 80px;
+}
 
 .topbar {
   display: flex;
@@ -95,27 +98,23 @@ button.primary {
 .brand {
   color: #eee;
   font-size: 14px;
+  span { color: var(--accent); }
 }
 
-.brand span,
-.prompt {
-  color: var(--accent);
-}
+.prompt { color: var(--accent); }
 
 nav {
   display: flex;
   gap: 28px;
   margin-left: auto;
-}
 
-nav a {
-  color: var(--muted);
-  font-size: 12px;
-  text-decoration: none;
-}
+  a {
+    color: var(--muted);
+    font-size: 12px;
+    text-decoration: none;
 
-nav a:hover {
-  color: var(--accent);
+    &:hover { color: var(--accent); }
+  }
 }
 
 .icon-btn {
@@ -126,57 +125,23 @@ nav a:hover {
 }
 
 /* ========================================================================== */
-/* Main layout                                                                */
+/* Panels & Components                                                        */
 /* ========================================================================== */
+.hero { margin-bottom: 28px; }
+.title-line { display: flex; align-items: center; gap: 14px; }
+.subtitle { margin: 6px 0 0; color: var(--muted); }
 
-main {
-  max-width: 1105px;
-  margin: 0 auto;
-  padding: 34px 0 80px;
-}
-
-.hero {
-  margin-bottom: 28px;
-}
-
-.title-line {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-h1 {
-  margin: 0;
-  color: #eee;
-  font-size: 25px;
-  font-weight: 500;
-}
-
-.subtitle {
-  margin: 6px 0 0;
-  color: var(--muted);
-}
-
-.panel,
-.tab-content,
-.command-panel,
-.about {
+.panel, .tab-content, .command-panel, .about {
   padding: 18px;
   border: 1px solid var(--line);
   background: var(--panel);
 }
 
-.preset-panel {
-  margin-bottom: 22px;
-}
+.preset-panel { margin-bottom: 22px; }
+.command-panel, .about { margin-top: 22px; }
 
-/* ========================================================================== */
-/* Form controls                                                              */
-/* ========================================================================== */
-
-.label,
-.field label,
-.section-title {
+/* Forms */
+.label, .field label, .section-title {
   display: block;
   margin-bottom: 8px;
   color: var(--muted);
@@ -184,8 +149,10 @@ h1 {
   letter-spacing: 0.5px;
 }
 
-select,
-input {
+.field label { margin-bottom: 6px; }
+.section-title { margin-top: 8px; margin-bottom: 12px; }
+
+select, input {
   width: 100%;
   height: 39px;
   padding: 0 11px;
@@ -193,18 +160,12 @@ input {
   outline: 0;
   background: var(--input);
   color: var(--text);
+
+  &:focus { border-color: var(--accent); }
 }
 
-select:focus,
-input:focus {
-  border-color: var(--accent);
-}
-
-.preset-options {
-  display: grid;
-  gap: 10px;
-  margin-top: 13px;
-}
+/* Grids */
+.preset-options { display: grid; gap: 10px; margin-top: 13px; }
 
 .grid {
   display: grid;
@@ -212,27 +173,10 @@ input:focus {
   margin-bottom: 24px;
 }
 
-.two {
-  grid-template-columns: 1fr 1fr;
-}
+.two { grid-template-columns: repeat(2, 1fr); }
+.four { grid-template-columns: repeat(4, 1fr); }
 
-.four {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.field label {
-  margin-bottom: 6px;
-}
-
-.section-title {
-  margin-top: 8px;
-  margin-bottom: 12px;
-}
-
-/* ========================================================================== */
-/* Tabs                                                                       */
-/* ========================================================================== */
-
+/* Tabs */
 .tabs {
   display: flex;
   margin-bottom: 0;
@@ -245,37 +189,28 @@ input:focus {
   border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--muted);
-}
 
-.tab.active {
-  border-bottom-color: var(--accent);
-  color: var(--accent);
+  &.active {
+    border-bottom-color: var(--accent);
+    color: var(--accent);
+  }
 }
 
 .tab-content {
   display: none;
   border-top: 0;
+
+  &.active { display: block; }
 }
 
-.tab-content.active {
-  display: block;
-}
-
-/* ========================================================================== */
-/* Filters                                                                    */
-/* ========================================================================== */
-
-.filter-buttons,
-.diag-grid,
-.extras {
+/* Filters & Actions */
+.filter-buttons, .diag-grid, .extras {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.filter-buttons {
-  margin-bottom: 10px;
-}
+.filter-buttons { margin-bottom: 10px; }
 
 .filters-empty {
   min-height: 46px;
@@ -293,41 +228,20 @@ input:focus {
   padding: 11px;
   border: 1px solid var(--line);
   background: var(--input);
+
+  .mini { height: 34px; }
 }
 
-.filter-row .mini {
-  height: 34px;
-}
+.remove-filter { color: var(--danger); }
+.actions { display: flex; gap: 8px; }
 
-.remove-filter {
-  color: var(--danger);
-}
-
-/* ========================================================================== */
-/* Commands                                                                   */
-/* ========================================================================== */
-
-.command-panel {
-  margin-top: 22px;
-}
-
+/* Miscellaneous */
 .command-wrap {
   overflow: auto;
   margin-bottom: 12px;
   padding: 18px;
   border: 1px solid var(--line);
   background: #111212;
-}
-
-code {
-  color: var(--accent);
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.actions {
-  display: flex;
-  gap: 8px;
 }
 
 .note {
@@ -337,27 +251,9 @@ code {
   color: var(--muted);
 }
 
-/* ========================================================================== */
-/* Diagnostics and extras                                                    */
-/* ========================================================================== */
-
-.diag-grid button {
-  flex: 1 1 210px;
-  text-align: left;
-}
-
-/* ========================================================================== */
-/* Footer / notes                                                             */
-/* ========================================================================== */
-
-.about {
-  margin-top: 22px;
-  color: var(--muted);
-}
-
-.muted {
-  color: #60625e;
-}
+.diag-grid button { flex: 1 1 210px; text-align: left; }
+.about, .checkline { color: var(--muted); }
+.muted { color: #60625e; }
 
 footer {
   display: flex;
@@ -368,51 +264,19 @@ footer {
   font-size: 12px;
 }
 
-.checkline {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-}
-
-.checkline input {
-  width: auto;
-  height: auto;
-}
-
 /* ========================================================================== */
 /* Responsive layout                                                          */
 /* ========================================================================== */
-
 @media (max-width: 800px) {
-  main {
-    padding: 24px 14px 60px;
-  }
-
-  .two,
-  .four {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .topbar {
-    padding: 0 14px;
-  }
-
-  nav {
-    display: none;
-  }
-
-  .filter-row {
-    grid-template-columns: 1fr;
-  }
+  main { padding: 24px 14px 60px; }
+  .topbar { padding: 0 14px; }
+  nav { display: none; }
+  .two, .four { grid-template-columns: repeat(2, 1fr); }
+  .filter-row { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 520px) {
-  .two,
-  .four {
-    grid-template-columns: 1fr;
-  }
-
+  .two, .four { grid-template-columns: 1fr; }
   footer {
     flex-direction: column;
     gap: 15px;
